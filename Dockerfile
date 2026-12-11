@@ -13,7 +13,7 @@ ENV NODE_ENV=production
 ENV PORT=3000
 
 # Persistent volume for uploaded PDFs + metadata. Mount a host/cloud volume here.
- ["/app/data"]
+
 
 EXPOSE 3000
 
