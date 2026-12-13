@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f49">
+  <meta name="description" content="A quiet corner for curious minds and future thinkers.">
+  <title>hi, nerdy! — a little library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="polka-banner" aria-hidden="true"></div>
+  <button class="menu-dots" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="notebook-panel" id="sidebar" aria-label="Main navigation" aria-hidden="true">
+    <div class="notebook-binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="notebook-paper">
+      <div class="panel-topline"><span>THE LITTLE LIBRARY</span><button id="closePanel" aria-label="Close navigation">×</button></div>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="home">Home</button>
+        <button class="nav-link" data-page="weekly">This week's issue</button>
+        <button class="nav-link" data-page="issues">All issues</button>
+        <button class="nav-link" data-page="contact">Contact</button>
+      </nav>
+      <div class="panel-note">a place to read, wonder & grow.</div>
+      <div class="panel-lace" aria-hidden="true">✧ · ❀ · ✧ · ❀ · ✧</div>
+    </div>
+  </aside>
+
+  <main class="site-shell">
+    <header class="masthead">
+      <p class="eyebrow">A LITTLE PUBLICATION FOR CURIOUS MINDS</p>
+      <h1>hi, nerdy!</h1>
+      <p class="subtitle">ready to study?)</p>
+    </header>
+
+    <section class="page-view active" id="page-home">
+      <div class="intro-frame">
+        <div class="frame-corner">✧</div>
+        <p class="intro-copy">More than just information, a publication for curious minds and future thinkers. Discover carefully curated stories, academic insights, university guides, and perspectives on the ever-evolving world of education. Read, explore, and broaden your horizons with every weekly edition.</p>
+        <div class="frame-bottom"><span>EST. FOR THE LOVE OF LEARNING</span><span>✦</span></div>
+      </div>
+      <button class="primary-button" id="readNow">read now <span aria-hidden="true">↗</span></button>
+      <div class="home-details">
+        <span class="detail-line"></span><span class="detail-caption">turn the page · find your next thought</span><span class="detail-line"></span>
+      </div>
+      <div class="decorative-row" aria-hidden="true"><span>❦</span><span class="decorative-dots">· · · · · · · · · · · · ·</span><span>❦</span></div>
+    </section>
+
+    <section class="page-view" id="page-weekly">
+      <div class="section-heading"><span class="section-kicker">FRESH OFF THE PRESS</span><h2>This week's issue</h2><p>The latest pages, gathered for you.</p></div>
+      <div id="weeklyContent" class="weekly-content"></div>
+    </section>
+
+    <section class="page-view" id="page-issues">
+      <div class="section-heading"><span class="section-kicker">THE READING ROOM</span><h2>All the issues</h2><p>A growing shelf of things worth discovering.</p></div>
+      <div id="issuesGrid" class="issues-grid"></div>
+    </section>
+
+    <section class="page-view" id="page-contact">
+      <div class="section-heading"><span class="section-kicker">SAY HELLO</span><h2>Contact</h2><p>Find me in my little corners of the internet.</p></div>
+      <div class="contact-card">
+        <a href="https://www.instagram.com/sashaverse_/" target="_blank" rel="noopener noreferrer"><span class="social-icon">◎</span><span><small>INSTAGRAM</small><strong>@sashaverse_</strong></span><span class="external-arrow">↗</span></a>
+        <a href="https://www.tiktok.com/@sashaliii0" target="_blank" rel="noopener noreferrer"><span class="social-icon">♪</span><span><small>TIKTOK</small><strong>@sashaliii0</strong></span><span class="external-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="admin-area" id="adminArea">
+      <button class="admin-toggle" id="adminToggle">Publisher access <span>＋</span></button>
+      <div class="admin-panel" id="adminPanel" hidden>
+        <form id="loginForm" class="admin-form">
+          <label for="adminPassword">Publisher password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+          <button class="primary-button small-button" type="submit">sign in</button>
+        </form>
+        <form id="uploadForm" class="admin-form" hidden>
+          <p class="admin-welcome">You're signed in as the publisher.</p>
+          <label for="issueTitle">Issue title</label>
+          <input id="issueTitle" name="title" maxlength="100" placeholder="e.g. The art of beginning" required>
+          <label for="issueDescription">Short note (optional)</label>
+          <input id="issueDescription" name="description" maxlength="240" placeholder="A little about this edition">
+          <label for="issuePdf">PDF file</label>
+          <input id="issuePdf" name="pdf" type="file" accept="application/pdf,.pdf" required>
+          <button class="primary-button small-button" type="submit">publish issue <span>↗</span></button>
+          <button class="text-button" type="button" id="logoutButton">sign out</button>
+        </form>
+        <p class="admin-message" id="adminMessage" role="status"></p>
+      </div>
+    </section>
+
+    <footer><span>MADE FOR THE LOVE OF LEARNING</span><span class="footer-star">✳</span><span>READ AT YOUR OWN PACE</span></footer>
+  </main>
+
+  <dialog id="readerDialog" class="reader-dialog">
+    <div class="reader-toolbar"><span id="readerTitle">Reading room</span><button id="closeReader" aria-label="Close reader">×</button></div>
+    <iframe id="pdfFrame" title="PDF book reader"></iframe>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
